@@ -187,5 +187,5 @@ let registration;
 async function checkUpdate(){if(!registration)return toast('Проверка будет доступна после загрузки приложения.');try{await registration.update();if(registration.waiting)showUpdate();else toast('Проверка обновления выполнена.')}catch{toast('Для проверки нужен интернет.')}}
 function showUpdate(){$('update-banner').hidden=false;$('update-banner').innerHTML=`Новая версия готова. Результаты сохранены. ${btn('Открыть новую версию','reload','','primary')}`;}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;r.update().catch(()=>{});r.addEventListener('updatefound',()=>{const installing=r.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)showUpdate()})});}).catch(()=>{});
-window.__IRON_APP={getDB:()=>db,version:'2.0.0'};
+window.__IRON_APP={getDB:()=>db,version:'2.0.1'};
 })();
