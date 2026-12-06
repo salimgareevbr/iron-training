@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101510">
+<meta name="color-scheme" content="dark">
+<meta name="iron-version" content="2.0.2">
+<title>Обновление IRON</title>
+<link rel="icon" href="./icon-192.png">
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f0f4ed;background:#101510;font-synthesis:none}*{box-sizing:border-box}body{margin:0;padding:max(24px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));min-height:100vh}main{width:min(100%,580px);margin:0 auto}header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 36px}.brand{font-size:34px;letter-spacing:-2px;font-weight:850}.brand span{color:#c8f769}.version{border:1px solid #34452d;border-radius:10px;padding:8px 12px;color:#c8f769;font-size:13px}.eyebrow{font-size:11px;letter-spacing:.14em;color:#b5d68c;font-weight:700}h1{font-size:clamp(29px,7.6vw,42px);line-height:1.12;letter-spacing:-.04em;margin:14px 0 18px}p{font-size:16px;line-height:1.6;color:#aeb8a6;margin:12px 0}.panel{border:1px solid #35422e;background:#192018;border-radius:22px;padding:24px;margin:25px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid #2d3827}.row:last-child{border:0}.row span{font-size:14px;color:#aeb8a6}.row strong{font-size:17px;text-align:right}h2{font-size:19px;margin:0 0 6px}.hint{font-size:13px;line-height:1.55}.button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;border:1px solid #3a492f;border-radius:13px;padding:14px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:#273321;color:#f0f4ed;text-decoration:none;margin:12px 0}.primary{background:#c8f769;border-color:#c8f769;color:#16200b}.button:disabled{opacity:.5;cursor:progress}.button:focus-visible,a:focus-visible{outline:3px solid #c8f769;outline-offset:3px}.back{display:block;text-align:center;color:#b7c5a8;margin:22px 0;font-size:14px;text-underline-offset:4px}.status{min-height:48px;font-size:14px;line-height:1.5;margin-top:18px}.status.error{color:#ffbea7}.spinner{height:3px;border-radius:3px;background:linear-gradient(90deg,#334523,#c8f769,#334523);background-size:200% 100%;animation:loading 1.4s linear infinite;margin:12px 0}[hidden]{display:none!important}.foot{font-size:12px;color:#829178;text-align:center;line-height:1.6}@keyframes loading{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}@media(max-width:420px){.panel{padding:20px}.row{gap:12px}.row span{font-size:13px}.row strong{font-size:15px}}
+</style>
+<script defer src="./updater.js?v=2.0.2"></script>
+</head>
+<body>
+<main>
+<header><div class="brand">IRON<span>.</span></div><span class="version" id="release">Версия 2.0.2</span></header>
+<div class="eyebrow">ТВОЯ ИСТОРИЯ. ТВОЙ ПРОГРЕСС.</div>
+<h1>Обновим IRON.<br>Сохраним твои записи.</h1>
+<p>Эта страница загружает свежую версию приложения и делает дополнительную копию сохранённых данных в текущем браузере.</p>
+<section class="panel" aria-labelledby="data-title">
+<h2 id="data-title">Данные на этом устройстве</h2>
+<div class="row"><span>Сохранённые тренировки</span><strong id="history-count">Проверяем…</strong></div>
+<div class="row"><span>Незавершённое занятие</span><strong id="active-status">—</strong></div>
+<p class="hint" id="data-hint">Считываем записи из текущего браузера.</p>
+<button class="button" id="backup" disabled>Скачать резервную копию</button>
+</section>
+<button class="button primary" id="install" disabled>Обновить и открыть IRON</button>
+<div class="spinner" id="busy" hidden></div>
+<p class="status" id="status" role="status" aria-live="polite">Готовим обновление…</p>
+<p class="hint">Если тренировался через значок IRON на экране iPhone, после обновления проверь историю именно в нём. Данные разных браузеров автоматически не объединяются.</p>
+<a class="back" href="./?v=2.0.2">Открыть IRON</a>
+<p class="foot">Для обновления нужен интернет. Очистка данных сайтов и переустановка не требуются.</p>
+<noscript><p>Включи JavaScript в Safari, чтобы обновить приложение. Сохранённые записи не изменены.</p></noscript>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const byId=id=>document.getElementById(id),status=byId('status'),run=byId('install'),backup=byId('backup');
+ let storageReady=true,hasRaw=false;
+ function showData(){
+  try{
+   const raw=localStorage.getItem('iron-v1');hasRaw=raw!==null;backup.disabled=!hasRaw;
+   if(raw===null){byId('history-count').textContent='Нет записей';byId('active-status').textContent='Нет';byId('data-hint').textContent='В этом браузере база IRON не найдена. Если ты уже записывал тренировки, открой прежний значок IRON или тот браузер, где вводил результаты.';return;}
+   try{const data=JSON.parse(raw);byId('history-count').textContent=Array.isArray(data.history)?String(data.history.length):'Требуют проверки';byId('active-status').textContent=data.active?'Есть · сохранится':'Нет';byId('data-hint').textContent=Array.isArray(data.history)&&data.history.length?'Перед обновлением можно дополнительно сохранить файл копии в «Файлы» или iCloud Drive.':data.active?'Незавершённая тренировка найдена. После обновления её можно продолжить.':'В этой базе пока нет завершённых тренировок. Записи из другого браузера или установленного IRON здесь могут не отображаться.';}
+   catch{byId('history-count').textContent='Требуют проверки';byId('active-status').textContent='—';byId('data-hint').textContent='Сначала скачай исходную копию. Обновление не исправляет и не удаляет повреждённые данные.';}
+  }catch{storageReady=false;byId('history-count').textContent='Нет доступа';status.textContent='Браузер не разрешает прочитать сохранённые данные. Обновление остановлено.';status.classList.add('error');}
+ }
+ showData();
+ backup.addEventListener('click',()=>{
+  try{const raw=localStorage.getItem('iron-v1');if(raw===null)return;const d=new Date(),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),a=document.createElement('a'),url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.href=url;a.download='IRON-before-update-'+date+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);status.textContent='Копия подготовлена. Сохрани её в «Файлы» или iCloud Drive.';}catch{status.textContent='Не удалось прочитать данные для копии. Основная база не изменена.';status.classList.add('error');}
+ });
+ if(!window.IRON_UPDATES){status.textContent='Не удалось загрузить обновление. Проверь интернет и открой эту страницу снова.';status.classList.add('error');return;}
+ const updates=window.IRON_UPDATES.create({version:'2.0.2',beforeReload:async()=>storageReady,onState:state=>{
+  const busy=state.status==='installing'||state.status==='ready';run.disabled=busy||!storageReady;backup.disabled=busy||!hasRaw;byId('busy').hidden=!busy;
+  status.classList.toggle('error',state.status==='error');status.textContent=['available','current'].includes(state.status)?'Готова версия IRON '+state.version+'. Нажми кнопку обновления.':state.message;
+  if(state.version)byId('release').textContent='Версия '+state.version;
+ }});
+ run.disabled=!storageReady;
+ run.addEventListener('click',()=>updates.install().catch(error=>{run.disabled=false;byId('busy').hidden=true;status.classList.add('error');status.textContent=error.message||'Не удалось установить обновление. Сохранённые данные не удалены.';}));
+ updates.warm().then(()=>updates.check()).catch(()=>{status.textContent='Для обновления нужен интернет. Можно сохранить копию и повторить попытку.';});
+ window.addEventListener('storage',event=>{if(event.key==='iron-v1')showData()});
+});
+</script>
+</body>
+</html>

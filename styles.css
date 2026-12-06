@@ -683,3 +683,10 @@ select[multiple] option:checked { background: var(--accent-soft); color: var(--a
   .data-table { border-color: #bbb; }
   .completion-hero { max-width: none; margin: 0; }
 }
+
+/* A visible release number helps identify installed and cached versions. */
+.version-pill{display:inline-flex;align-items:center;min-height:26px;padding:3px 7px;border:1px solid var(--border);border-radius:7px;color:var(--accent);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.update-banner{gap:12px;align-items:center;flex-wrap:wrap}
+.update-banner:not([hidden]){display:flex}
+#version-card a.text-button{display:inline-block}
+[aria-busy="true"]{cursor:progress}
