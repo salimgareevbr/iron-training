@@ -690,3 +690,5 @@ select[multiple] option:checked { background: var(--accent-soft); color: var(--a
 .update-banner:not([hidden]){display:flex}
 #version-card a.text-button{display:inline-block}
 [aria-busy="true"]{cursor:progress}
+
+.technique-guide{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--bg)}.technique-guide h3{margin:0 0 14px}.technique-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.technique-step:last-of-type{border-bottom:0}.technique-step p{font-size:14px;color:var(--muted);margin:5px 0 0}.technique-number{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700}.technique-guide>.small{margin:12px 0 0}

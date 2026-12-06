@@ -1,6 +1,6 @@
-/* IRON 2.0.2 — refresh application files without touching training data. */
+/* IRON 2.0.3 — refresh application files without touching training data. */
 'use strict';
-const VERSION = '2.0.2';
+const VERSION = '2.0.3';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'iron-shell:' + encodeURIComponent(SCOPE.pathname) + ':';
 const CACHE = CACHE_PREFIX + VERSION;
@@ -13,7 +13,7 @@ const CORE = [
   'index.html', 'update.html', 'updater.js?v=' + VERSION,
   'styles.css?v=' + VERSION, 'app.js?v=' + VERSION,
   'catalog.js?v=' + VERSION, 'core.js?v=' + VERSION,
-  'anatomy.js?v=' + VERSION, 'machines.js?v=' + VERSION,
+  'anatomy.js?v=' + VERSION, 'machines.js?v=' + VERSION, 'technique.js?v=' + VERSION,
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'
 ].map(absolute);
 const OPTIONAL = [
